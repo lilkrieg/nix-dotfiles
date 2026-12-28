@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Recarga Sway, Waybar y Dunst después de regenerar la paleta con Matugen.
+set -euo pipefail
+
+if [ -n "${SWAYSOCK:-}" ] && command -v swaymsg >/dev/null 2>&1; then
+  swaymsg reload >/dev/null 2>&1 || true
+fi
+
+pkill -SIGUSR2 -x 'waybar|\.waybar-wrapped' >/dev/null 2>&1 || true
+
+if command -v dunstctl >/dev/null 2>&1; then
+  dunstctl reload >/dev/null 2>&1 || true
+fi
+
+if command -v notify-send >/dev/null 2>&1; then
+  notify-send "Theme" "Paleta recargada" >/dev/null 2>&1 || true
+fi

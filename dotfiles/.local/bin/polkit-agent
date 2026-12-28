@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Inicia el primer agente de autenticación Polkit disponible en el sistema.
+set -euo pipefail
+
+candidates=(
+  "/run/current-system/sw/libexec/polkit-kde-authentication-agent-1"
+  "/run/current-system/sw/libexec/polkit-gnome-authentication-agent-1"
+  "/usr/lib/polkit-kde-authentication-agent-1"
+  "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+  "/usr/libexec/polkit-kde-authentication-agent-1"
+  "/usr/libexec/polkit-gnome-authentication-agent-1"
+)
+
+for agent in "${candidates[@]}"; do
+  if [ -x "$agent" ]; then
+    exec "$agent" "$@"
+  fi
+done
+
+for name in polkit-kde-authentication-agent-1 polkit-gnome-authentication-agent-1; do
+  if command -v "$name" >/dev/null 2>&1; then
+    exec "$name" "$@"
+  fi
+done
+
+echo "polkit-agent: no se encontró ningún agente Polkit instalado" >&2
+exit 127

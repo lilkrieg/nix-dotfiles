@@ -1,0 +1,56 @@
+[config]
+version_check = false
+# Prefer the source color closest to the previous Noctalia green so image
+# changes stay within the retro palette instead of jumping to neon pink.
+prefer = "closest-to-fallback"
+fallback_color = "#cdc991"
+
+[config.wallpaper]
+# swaybg is managed by start-wallpaper/theme-set, not by matugen.
+set = false
+command = "swaybg -i {{ image }} -m fill"
+
+[templates.sway]
+input_path = "~/.config/matugen/templates/sway.conf"
+output_path = "~/.config/sway/colors.conf"
+type = "SchemeContent"
+
+[templates.waybar]
+input_path = "~/.config/matugen/templates/waybar.css"
+output_path = "~/.config/waybar/matugen.css"
+type = "SchemeContent"
+
+[templates.dunst]
+input_path = "~/.config/matugen/templates/dunst.conf"
+output_path = "~/.config/dunst/dunstrc"
+type = "SchemeContent"
+
+[templates.rofi]
+input_path = "~/.config/matugen/templates/rofi.rasi"
+output_path = "~/.config/rofi/noctalia.rasi"
+type = "SchemeContent"
+
+[templates.gtk3]
+input_path = "~/.config/matugen/templates/gtk.css"
+output_path = "~/.config/gtk-3.0/matugen.css"
+type = "SchemeContent"
+
+[templates.gtk4]
+input_path = "~/.config/matugen/templates/gtk.css"
+output_path = "~/.config/gtk-4.0/matugen.css"
+type = "SchemeContent"
+
+[templates.qt6ct]
+input_path = "~/.config/matugen/templates/qt.conf"
+output_path = "~/.config/qt6ct/colors/matugen.conf"
+type = "SchemeContent"
+
+[templates.qt5ct]
+input_path = "~/.config/matugen/templates/qt.conf"
+output_path = "~/.config/qt5ct/colors/matugen.conf"
+type = "SchemeContent"
+
+[templates.swaylock]
+input_path = "~/.config/matugen/templates/swaylock.conf"
+output_path = "~/.config/swaylock/config"
+type = "SchemeContent"

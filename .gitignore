@@ -1,0 +1,20 @@
+# Resultados locales de Nix / desarrollo
+result
+result-*
+.direnv/
+nixos-backups/
+
+# Dependencias y cachés
+node_modules/
+__pycache__/
+*.pyc
+
+# Editores / sistema
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Historiales de shell (nunca versionar)
+.zsh_history
+.bash_history

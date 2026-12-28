@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Inicia swaybg con el último wallpaper elegido o con el fallback incluido.
+set -euo pipefail
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/theme/wallpaper"
+wall=""
+
+if [ -r "$state" ]; then
+  wall="$(cat "$state")"
+fi
+
+if [ -z "$wall" ] || [ ! -f "$wall" ]; then
+  wall=""
+  for candidate in \
+    "$HOME/Pictures/Wallpapers/noctalia.jpg" \
+    "$HOME/Pictures/Wallpapers/default.png"; do
+    if [ -f "$candidate" ]; then
+      wall="$candidate"
+      break
+    fi
+  done
+fi
+
+if [ -z "$wall" ]; then
+  echo "no se encontró ningún wallpaper en ~/Pictures/Wallpapers" >&2
+  exit 1
+fi
+
+exec swaybg -i "$wall" -m fill

@@ -1,0 +1,53 @@
+configuration {
+	modi: "drun";
+	font: "PxPlus IBM VGA8 11";
+	show-icons: false;
+	terminal: "kitty";
+	icon-theme: "Papirus-Dark";
+	drun-display-format: "{name}";
+	display-drun: "search: ";
+	timeout {
+		action: "kb-cancel";
+		delay:  0;
+	}
+	filebrowser {
+		directories-first: true;
+		sorting-method:    "name";
+	}
+}
+
+/* Paleta generada por Noctalia desde el fondo de pantalla.
+ * No editar noctalia.rasi: se regenera al cambiar el tema/fondo. */
+@theme "noctalia.rasi"
+
+/* Ajustes para el entorno VGA: esquinas rectas, borde de 1 px y ancho fijo. */
+window {
+	width: 350px;
+	border: 1px;
+	border-color: @border;
+	border-radius: 2;
+  show-icons: true;
+	padding: 10px;
+}
+
+mainbox {
+	background-color: transparent;
+	spacing: 8px;
+}
+
+inputbar {
+	border-radius: 0;
+}
+
+listview {
+	background-color: transparent;
+	lines: 6;
+}
+
+element, message {
+	border-radius: 0;
+}
+
+prompt {
+	text-color: @accent;
+}

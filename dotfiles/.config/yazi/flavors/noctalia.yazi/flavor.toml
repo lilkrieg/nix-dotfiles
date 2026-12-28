@@ -1,0 +1,917 @@
+# : Manager [[[
+
+[mgr]
+cwd = { fg = "#e6e2db" }
+
+# Find
+find_keyword = { fg = "#ffb4ab", bold = true, italic = true, underline = true }
+find_position = { fg = "#ffb4ab", bold = true, italic = true }
+
+# Marker
+marker_copied = { fg = "#5a7554", bg = "#5a7554" }
+marker_cut = { fg = "#5a7554", bg = "#5a7554" }
+marker_marked = { fg = "#ffb4ab", bg = "#ffb4ab" }
+marker_selected = { fg = "#b1cfa8", bg = "#b1cfa8" }
+
+# Count
+count_copied = { fg = "#dbfad1", bg = "#5a7554" }
+count_cut = { fg = "#dbfad1", bg = "#5a7554" }
+count_selected = { fg = "#343208", bg = "#b1cfa8" }
+
+# Border
+border_style  = { fg = "#cdc991" }
+
+# : ]]]
+
+
+# : Status [[[
+
+[status]
+overall = { fg = "#cdc991" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Progress
+progress_label = { bold = true }
+progress_normal = { fg = "#cdc991", bg = "#141310" }
+progress_error = { fg = "#ffb4ab", bg = "#141310" }
+
+# Permissions
+perm_type = { fg = "#cbc7ac" }
+perm_write = { fg = "#b1cfa8" }
+perm_exec = { fg = "#ffb4ab" }
+perm_read = { fg = "#5a7554" }
+perm_sep = { fg = "#737040" }
+
+# : ]]]
+
+
+# : Mode [[[
+
+[mode]
+
+normal_main = { bg = "#cdc991", fg = "#343208", bold = true }
+normal_alt  = { bg = "#49473c", fg = "#cac7b7" }
+
+select_main = { bg = "#cbc7ac", fg = "#32311e", bold = true }
+select_alt  = { bg = "#49473c", fg = "#cac7b7" }
+
+unset_main = { bg = "#b1cfa8", fg = "#1e361b", bold = true }
+unset_alt  = { bg = "#49473c", fg = "#cac7b7" }
+
+# : ]]]
+
+
+# : Input [[[
+
+[input]
+border = { fg = "#cdc991" }
+title = {}
+value = { fg = "#e6e2db" }
+selected = { reversed = true }
+
+# : ]]]
+
+
+# : Tabs [[[
+
+[tabs]
+active = { fg = "#141310", bold = true, bg = "#cdc991" }
+inactive = { fg = "#cbc7ac", bg = "#141310" }
+sep_inner = { open = "", close = "" }
+
+# : ]]]
+
+
+# : Completion [[[
+
+[cmp]
+border = { fg = "#cdc991", bg = "#343208" }
+
+# : ]]]
+
+
+# : Tasks [[[
+
+[tasks]
+border = { fg = "#cdc991" }
+title = {}
+hovered = { fg = "#5a7554", underline = true }
+
+# : ]]]
+
+
+# : Which [[[
+
+[which]
+cols = 3
+mask = { bg = "#141310" }
+cand = { fg = "#cdc991" }
+rest = { fg = "#343208" }
+desc = { fg = "#e6e2db" }
+separator = " ▶ "
+separator_style = { fg = "#e6e2db" }
+
+# : ]]]
+
+# : Spotter [[[
+
+[spot]
+border   = { fg = "#cdc991" }
+title    = { fg = "#cdc991" }
+tbl_col  = { fg = "#e6e2db" }
+tbl_cell = { fg = "#e6e2db", bg = "#141310" }
+
+# : ]]]
+
+
+# : Help [[[
+
+[help]
+on = { fg = "#e6e2db" }
+run = { fg = "#e6e2db" }
+hovered = { reversed = true, bold = true }
+footer = { fg = "#32311e", bg = "#cbc7ac" }
+
+# : ]]]
+
+
+# : Notify [[[
+
+[notify]
+title_info = { fg = "#b1cfa8" }
+title_warn = { fg = "#cdc991" }
+title_error = { fg = "#ffb4ab" }
+
+# : ]]]
+
+
+# : File-specific styles [[[
+
+[filetype]
+
+rules = [
+    # Images
+    { mime = "image/*", fg = "#cdc991" },
+
+    # Media
+    { mime = "{audio,video}/*", fg = "#b1cfa8" },
+
+    # Archives
+    { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#cbc7ac" },
+
+    # Documents
+    { mime = "application/{pdf,doc,rtf}", fg = "#b1cfa8" },
+
+    # Special files
+    { mime = "*", is = "orphan", fg = "#ffdad6", bg = "#93000a" },
+    { mime = "application/*exec*", fg = "#ffb4ab" },
+
+    # Fallback
+    { url = "*", fg = "#e6e2db" },
+    { url = "*/", fg = "#cdc991" },
+]
+
+# : ]]]
+
+# : Icons {{{
+
+[icon]
+globs = []
+dirs  = [
+	{ name = ".config", text = "", fg = "#cdc991" },
+	{ name = ".git", text = "", fg = "#cdc991" },
+	{ name = ".github", text = "", fg = "#cdc991" },
+	{ name = ".npm", text = "", fg = "#cdc991" },
+	{ name = "Desktop", text = "", fg = "#cdc991" },
+	{ name = "Development", text = "", fg = "#cdc991" },
+	{ name = "Documents", text = "", fg = "#cdc991" },
+	{ name = "Downloads", text = "", fg = "#cdc991" },
+	{ name = "Library", text = "", fg = "#cdc991" },
+	{ name = "Movies", text = "", fg = "#cdc991" },
+	{ name = "Music", text = "", fg = "#cdc991" },
+	{ name = "Pictures", text = "", fg = "#cdc991" },
+	{ name = "Public", text = "", fg = "#cdc991" },
+	{ name = "Videos", text = "", fg = "#cdc991" },
+]
+files = [
+	{ name = ".babelrc", text = "", fg = "#cdc991" },
+	{ name = ".bash_profile", text = "", fg = "#cdc991" },
+	{ name = ".bashrc", text = "", fg = "#cdc991" },
+	{ name = ".clang-format", text = "", fg = "#cdc991" },
+	{ name = ".clang-tidy", text = "", fg = "#cdc991" },
+	{ name = ".codespellrc", text = "󰓆", fg = "#cdc991" },
+	{ name = ".condarc", text = "", fg = "#cdc991" },
+	{ name = ".dockerignore", text = "󰡨", fg = "#cdc991" },
+	{ name = ".ds_store", text = "", fg = "#cdc991" },
+	{ name = ".editorconfig", text = "", fg = "#cdc991" },
+	{ name = ".env", text = "", fg = "#cdc991" },
+	{ name = ".eslintignore", text = "", fg = "#cdc991" },
+	{ name = ".eslintrc", text = "", fg = "#cdc991" },
+	{ name = ".git-blame-ignore-revs", text = "", fg = "#cdc991" },
+	{ name = ".gitattributes", text = "", fg = "#cdc991" },
+	{ name = ".gitconfig", text = "", fg = "#cdc991" },
+	{ name = ".gitignore", text = "", fg = "#cdc991" },
+	{ name = ".gitlab-ci.yml", text = "", fg = "#cdc991" },
+	{ name = ".gitmodules", text = "", fg = "#cdc991" },
+	{ name = ".gtkrc-2.0", text = "", fg = "#cdc991" },
+	{ name = ".gvimrc", text = "", fg = "#cdc991" },
+	{ name = ".justfile", text = "", fg = "#cdc991" },
+	{ name = ".luacheckrc", text = "", fg = "#cdc991" },
+	{ name = ".luaurc", text = "", fg = "#cdc991" },
+	{ name = ".mailmap", text = "󰊢", fg = "#cdc991" },
+	{ name = ".nanorc", text = "", fg = "#cdc991" },
+	{ name = ".npmignore", text = "", fg = "#cdc991" },
+	{ name = ".npmrc", text = "", fg = "#cdc991" },
+	{ name = ".nuxtrc", text = "󱄆", fg = "#cdc991" },
+	{ name = ".nvmrc", text = "", fg = "#cdc991" },
+	{ name = ".pnpmfile.cjs", text = "", fg = "#cdc991" },
+	{ name = ".pre-commit-config.yaml", text = "󰛢", fg = "#cdc991" },
+	{ name = ".prettierignore", text = "", fg = "#cdc991" },
+	{ name = ".prettierrc", text = "", fg = "#cdc991" },
+	{ name = ".prettierrc.cjs", text = "", fg = "#cdc991" },
+	{ name = ".prettierrc.js", text = "", fg = "#cdc991" },
+	{ name = ".prettierrc.json", text = "", fg = "#cdc991" },
+	{ name = ".prettierrc.json5", text = "", fg = "#cdc991" },
+	{ name = ".prettierrc.mjs", text = "", fg = "#cdc991" },
+	{ name = ".prettierrc.toml", text = "", fg = "#cdc991" },
+	{ name = ".prettierrc.yaml", text = "", fg = "#cdc991" },
+	{ name = ".prettierrc.yml", text = "", fg = "#cdc991" },
+	{ name = ".pylintrc", text = "", fg = "#cdc991" },
+	{ name = ".settings.json", text = "", fg = "#cdc991" },
+	{ name = ".SRCINFO", text = "󰣇", fg = "#cdc991" },
+	{ name = ".vimrc", text = "", fg = "#cdc991" },
+	{ name = ".Xauthority", text = "", fg = "#cdc991" },
+	{ name = ".xinitrc", text = "", fg = "#cdc991" },
+	{ name = ".Xresources", text = "", fg = "#cdc991" },
+	{ name = ".xsession", text = "", fg = "#cdc991" },
+	{ name = ".zprofile", text = "", fg = "#cdc991" },
+	{ name = ".zshenv", text = "", fg = "#cdc991" },
+	{ name = ".zshrc", text = "", fg = "#cdc991" },
+	{ name = "_gvimrc", text = "", fg = "#cdc991" },
+	{ name = "_vimrc", text = "", fg = "#cdc991" },
+	{ name = "AUTHORS", text = "", fg = "#cdc991" },
+	{ name = "AUTHORS.txt", text = "", fg = "#cdc991" },
+	{ name = "brewfile", text = "", fg = "#cdc991" },
+	{ name = "bspwmrc", text = "", fg = "#cdc991" },
+	{ name = "build", text = "", fg = "#cdc991" },
+	{ name = "build.gradle", text = "", fg = "#cdc991" },
+	{ name = "build.zig.zon", text = "", fg = "#cdc991" },
+	{ name = "bun.lock", text = "", fg = "#cdc991" },
+	{ name = "bun.lockb", text = "", fg = "#cdc991" },
+	{ name = "cantorrc", text = "", fg = "#cdc991" },
+	{ name = "checkhealth", text = "󰓙", fg = "#cdc991" },
+	{ name = "cmakelists.txt", text = "", fg = "#cdc991" },
+	{ name = "code_of_conduct", text = "", fg = "#cdc991" },
+	{ name = "code_of_conduct.md", text = "", fg = "#cdc991" },
+	{ name = "commit_editmsg", text = "", fg = "#cdc991" },
+	{ name = "commitlint.config.js", text = "󰜘", fg = "#cdc991" },
+	{ name = "commitlint.config.ts", text = "󰜘", fg = "#cdc991" },
+	{ name = "compose.yaml", text = "󰡨", fg = "#cdc991" },
+	{ name = "compose.yml", text = "󰡨", fg = "#cdc991" },
+	{ name = "config", text = "", fg = "#cdc991" },
+	{ name = "containerfile", text = "󰡨", fg = "#cdc991" },
+	{ name = "copying", text = "", fg = "#cdc991" },
+	{ name = "copying.lesser", text = "", fg = "#cdc991" },
+	{ name = "Directory.Build.props", text = "", fg = "#cdc991" },
+	{ name = "Directory.Build.targets", text = "", fg = "#cdc991" },
+	{ name = "Directory.Packages.props", text = "", fg = "#cdc991" },
+	{ name = "docker-compose.yaml", text = "󰡨", fg = "#cdc991" },
+	{ name = "docker-compose.yml", text = "󰡨", fg = "#cdc991" },
+	{ name = "dockerfile", text = "󰡨", fg = "#cdc991" },
+	{ name = "eslint.config.cjs", text = "", fg = "#cdc991" },
+	{ name = "eslint.config.js", text = "", fg = "#cdc991" },
+	{ name = "eslint.config.mjs", text = "", fg = "#cdc991" },
+	{ name = "eslint.config.ts", text = "", fg = "#cdc991" },
+	{ name = "ext_typoscript_setup.txt", text = "", fg = "#cdc991" },
+	{ name = "favicon.ico", text = "", fg = "#cdc991" },
+	{ name = "fp-info-cache", text = "", fg = "#cdc991" },
+	{ name = "fp-lib-table", text = "", fg = "#cdc991" },
+	{ name = "FreeCAD.conf", text = "", fg = "#cdc991" },
+	{ name = "Gemfile", text = "", fg = "#cdc991" },
+	{ name = "gnumakefile", text = "", fg = "#cdc991" },
+	{ name = "go.mod", text = "", fg = "#cdc991" },
+	{ name = "go.sum", text = "", fg = "#cdc991" },
+	{ name = "go.work", text = "", fg = "#cdc991" },
+	{ name = "gradle-wrapper.properties", text = "", fg = "#cdc991" },
+	{ name = "gradle.properties", text = "", fg = "#cdc991" },
+	{ name = "gradlew", text = "", fg = "#cdc991" },
+	{ name = "groovy", text = "", fg = "#cdc991" },
+	{ name = "gruntfile.babel.js", text = "", fg = "#cdc991" },
+	{ name = "gruntfile.coffee", text = "", fg = "#cdc991" },
+	{ name = "gruntfile.js", text = "", fg = "#cdc991" },
+	{ name = "gruntfile.ts", text = "", fg = "#cdc991" },
+	{ name = "gtkrc", text = "", fg = "#cdc991" },
+	{ name = "gulpfile.babel.js", text = "", fg = "#cdc991" },
+	{ name = "gulpfile.coffee", text = "", fg = "#cdc991" },
+	{ name = "gulpfile.js", text = "", fg = "#cdc991" },
+	{ name = "gulpfile.ts", text = "", fg = "#cdc991" },
+	{ name = "hypridle.conf", text = "", fg = "#cdc991" },
+	{ name = "hyprland.conf", text = "", fg = "#cdc991" },
+	{ name = "hyprlandd.conf", text = "", fg = "#cdc991" },
+	{ name = "hyprlock.conf", text = "", fg = "#cdc991" },
+	{ name = "hyprpaper.conf", text = "", fg = "#cdc991" },
+	{ name = "hyprsunset.conf", text = "", fg = "#cdc991" },
+	{ name = "i18n.config.js", text = "󰗊", fg = "#cdc991" },
+	{ name = "i18n.config.ts", text = "󰗊", fg = "#cdc991" },
+	{ name = "i3blocks.conf", text = "", fg = "#cdc991" },
+	{ name = "i3status.conf", text = "", fg = "#cdc991" },
+	{ name = "index.theme", text = "", fg = "#cdc991" },
+	{ name = "ionic.config.json", text = "", fg = "#cdc991" },
+	{ name = "Jenkinsfile", text = "", fg = "#cdc991" },
+	{ name = "justfile", text = "", fg = "#cdc991" },
+	{ name = "kalgebrarc", text = "", fg = "#cdc991" },
+	{ name = "kdeglobals", text = "", fg = "#cdc991" },
+	{ name = "kdenlive-layoutsrc", text = "", fg = "#cdc991" },
+	{ name = "kdenliverc", text = "", fg = "#cdc991" },
+	{ name = "kritadisplayrc", text = "", fg = "#cdc991" },
+	{ name = "kritarc", text = "", fg = "#cdc991" },
+	{ name = "license", text = "", fg = "#cdc991" },
+	{ name = "license.md", text = "", fg = "#cdc991" },
+	{ name = "lxde-rc.xml", text = "", fg = "#cdc991" },
+	{ name = "lxqt.conf", text = "", fg = "#cdc991" },
+	{ name = "makefile", text = "", fg = "#cdc991" },
+	{ name = "mix.lock", text = "", fg = "#cdc991" },
+	{ name = "mpv.conf", text = "", fg = "#cdc991" },
+	{ name = "next.config.cjs", text = "", fg = "#cdc991" },
+	{ name = "next.config.js", text = "", fg = "#cdc991" },
+	{ name = "next.config.ts", text = "", fg = "#cdc991" },
+	{ name = "node_modules", text = "", fg = "#cdc991" },
+	{ name = "nuxt.config.cjs", text = "󱄆", fg = "#cdc991" },
+	{ name = "nuxt.config.js", text = "󱄆", fg = "#cdc991" },
+	{ name = "nuxt.config.mjs", text = "󱄆", fg = "#cdc991" },
+	{ name = "nuxt.config.ts", text = "󱄆", fg = "#cdc991" },
+	{ name = "package-lock.json", text = "", fg = "#cdc991" },
+	{ name = "package.json", text = "", fg = "#cdc991" },
+	{ name = "PKGBUILD", text = "", fg = "#cdc991" },
+	{ name = "platformio.ini", text = "", fg = "#cdc991" },
+	{ name = "playwright.config.cjs", text = "", fg = "#cdc991" },
+	{ name = "playwright.config.cts", text = "", fg = "#cdc991" },
+	{ name = "playwright.config.js", text = "", fg = "#cdc991" },
+	{ name = "playwright.config.mjs", text = "", fg = "#cdc991" },
+	{ name = "playwright.config.mts", text = "", fg = "#cdc991" },
+	{ name = "playwright.config.ts", text = "", fg = "#cdc991" },
+	{ name = "pnpm-lock.yaml", text = "", fg = "#cdc991" },
+	{ name = "pnpm-workspace.yaml", text = "", fg = "#cdc991" },
+	{ name = "pom.xml", text = "", fg = "#cdc991" },
+	{ name = "prettier.config.cjs", text = "", fg = "#cdc991" },
+	{ name = "prettier.config.js", text = "", fg = "#cdc991" },
+	{ name = "prettier.config.mjs", text = "", fg = "#cdc991" },
+	{ name = "prettier.config.ts", text = "", fg = "#cdc991" },
+	{ name = "prisma.config.mts", text = "", fg = "#cdc991" },
+	{ name = "prisma.config.ts", text = "", fg = "#cdc991" },
+	{ name = "procfile", text = "", fg = "#cdc991" },
+	{ name = "PrusaSlicer.ini", text = "", fg = "#cdc991" },
+	{ name = "PrusaSlicerGcodeViewer.ini", text = "", fg = "#cdc991" },
+	{ name = "py.typed", text = "", fg = "#cdc991" },
+	{ name = "QtProject.conf", text = "", fg = "#cdc991" },
+	{ name = "rakefile", text = "", fg = "#cdc991" },
+	{ name = "readme", text = "󰂺", fg = "#cdc991" },
+	{ name = "readme.md", text = "󰂺", fg = "#cdc991" },
+	{ name = "rmd", text = "", fg = "#cdc991" },
+	{ name = "robots.txt", text = "󰚩", fg = "#cdc991" },
+	{ name = "security", text = "󰒃", fg = "#cdc991" },
+	{ name = "security.md", text = "󰒃", fg = "#cdc991" },
+	{ name = "settings.gradle", text = "", fg = "#cdc991" },
+	{ name = "svelte.config.js", text = "", fg = "#cdc991" },
+	{ name = "sxhkdrc", text = "", fg = "#cdc991" },
+	{ name = "sym-lib-table", text = "", fg = "#cdc991" },
+	{ name = "tailwind.config.js", text = "󱏿", fg = "#cdc991" },
+	{ name = "tailwind.config.mjs", text = "󱏿", fg = "#cdc991" },
+	{ name = "tailwind.config.ts", text = "󱏿", fg = "#cdc991" },
+	{ name = "tmux.conf", text = "", fg = "#cdc991" },
+	{ name = "tmux.conf.local", text = "", fg = "#cdc991" },
+	{ name = "tsconfig.json", text = "", fg = "#cdc991" },
+	{ name = "unlicense", text = "", fg = "#cdc991" },
+	{ name = "vagrantfile", text = "", fg = "#cdc991" },
+	{ name = "vercel.json", text = "", fg = "#cdc991" },
+	{ name = "vite.config.cjs", text = "", fg = "#cdc991" },
+	{ name = "vite.config.cts", text = "", fg = "#cdc991" },
+	{ name = "vite.config.js", text = "", fg = "#cdc991" },
+	{ name = "vite.config.mjs", text = "", fg = "#cdc991" },
+	{ name = "vite.config.mts", text = "", fg = "#cdc991" },
+	{ name = "vite.config.ts", text = "", fg = "#cdc991" },
+	{ name = "vitest.config.cjs", text = "", fg = "#cdc991" },
+	{ name = "vitest.config.cts", text = "", fg = "#cdc991" },
+	{ name = "vitest.config.js", text = "", fg = "#cdc991" },
+	{ name = "vitest.config.mjs", text = "", fg = "#cdc991" },
+	{ name = "vitest.config.mts", text = "", fg = "#cdc991" },
+	{ name = "vitest.config.ts", text = "", fg = "#cdc991" },
+	{ name = "vlcrc", text = "󰕼", fg = "#cdc991" },
+	{ name = "webpack", text = "󰜫", fg = "#cdc991" },
+	{ name = "weston.ini", text = "", fg = "#cdc991" },
+	{ name = "workspace", text = "", fg = "#cdc991" },
+	{ name = "wrangler.jsonc", text = "", fg = "#cdc991" },
+	{ name = "wrangler.toml", text = "", fg = "#cdc991" },
+	{ name = "xdph.conf", text = "", fg = "#cdc991" },
+	{ name = "xmobarrc", text = "", fg = "#cdc991" },
+	{ name = "xmobarrc.hs", text = "", fg = "#cdc991" },
+	{ name = "xmonad.hs", text = "", fg = "#cdc991" },
+	{ name = "xorg.conf", text = "", fg = "#cdc991" },
+	{ name = "xsettingsd.conf", text = "", fg = "#cdc991" },
+]
+exts = [
+	{ name = "3gp", text = "", fg = "#cdc991" },
+	{ name = "3mf", text = "󰆧", fg = "#cdc991" },
+	{ name = "7z", text = "", fg = "#cdc991" },
+	{ name = "a", text = "", fg = "#cdc991" },
+	{ name = "aac", text = "", fg = "#cdc991" },
+	{ name = "ada", text = "", fg = "#cdc991" },
+	{ name = "adb", text = "", fg = "#cdc991" },
+	{ name = "ads", text = "", fg = "#cdc991" },
+	{ name = "ai", text = "", fg = "#cdc991" },
+	{ name = "aif", text = "", fg = "#cdc991" },
+	{ name = "aiff", text = "", fg = "#cdc991" },
+	{ name = "android", text = "", fg = "#cdc991" },
+	{ name = "ape", text = "", fg = "#cdc991" },
+	{ name = "apk", text = "", fg = "#cdc991" },
+	{ name = "apl", text = "", fg = "#cdc991" },
+	{ name = "app", text = "", fg = "#cdc991" },
+	{ name = "applescript", text = "", fg = "#cdc991" },
+	{ name = "asc", text = "󰦝", fg = "#cdc991" },
+	{ name = "asm", text = "", fg = "#cdc991" },
+	{ name = "ass", text = "󰨖", fg = "#cdc991" },
+	{ name = "astro", text = "", fg = "#cdc991" },
+	{ name = "avif", text = "", fg = "#cdc991" },
+	{ name = "awk", text = "", fg = "#cdc991" },
+	{ name = "azcli", text = "", fg = "#cdc991" },
+	{ name = "bak", text = "󰁯", fg = "#cdc991" },
+	{ name = "bash", text = "", fg = "#cdc991" },
+	{ name = "bat", text = "", fg = "#cdc991" },
+	{ name = "bazel", text = "", fg = "#cdc991" },
+	{ name = "bib", text = "󱉟", fg = "#cdc991" },
+	{ name = "bicep", text = "", fg = "#cdc991" },
+	{ name = "bicepparam", text = "", fg = "#cdc991" },
+	{ name = "bin", text = "", fg = "#cdc991" },
+	{ name = "blade.php", text = "", fg = "#cdc991" },
+	{ name = "blend", text = "󰂫", fg = "#cdc991" },
+	{ name = "blp", text = "󰺾", fg = "#cdc991" },
+	{ name = "bmp", text = "", fg = "#cdc991" },
+	{ name = "bqn", text = "", fg = "#cdc991" },
+	{ name = "brep", text = "󰻫", fg = "#cdc991" },
+	{ name = "bz", text = "", fg = "#cdc991" },
+	{ name = "bz2", text = "", fg = "#cdc991" },
+	{ name = "bz3", text = "", fg = "#cdc991" },
+	{ name = "bzl", text = "", fg = "#cdc991" },
+	{ name = "c", text = "", fg = "#cdc991" },
+	{ name = "c++", text = "", fg = "#cdc991" },
+	{ name = "cache", text = "", fg = "#cdc991" },
+	{ name = "cast", text = "", fg = "#cdc991" },
+	{ name = "cbl", text = "", fg = "#cdc991" },
+	{ name = "cc", text = "", fg = "#cdc991" },
+	{ name = "ccm", text = "", fg = "#cdc991" },
+	{ name = "cfc", text = "", fg = "#cdc991" },
+	{ name = "cfg", text = "", fg = "#cdc991" },
+	{ name = "cfm", text = "", fg = "#cdc991" },
+	{ name = "cjs", text = "", fg = "#cdc991" },
+	{ name = "clj", text = "", fg = "#cdc991" },
+	{ name = "cljc", text = "", fg = "#cdc991" },
+	{ name = "cljd", text = "", fg = "#cdc991" },
+	{ name = "cljs", text = "", fg = "#cdc991" },
+	{ name = "cmake", text = "", fg = "#cdc991" },
+	{ name = "cob", text = "", fg = "#cdc991" },
+	{ name = "cobol", text = "", fg = "#cdc991" },
+	{ name = "coffee", text = "", fg = "#cdc991" },
+	{ name = "conda", text = "", fg = "#cdc991" },
+	{ name = "conf", text = "", fg = "#cdc991" },
+	{ name = "config.ru", text = "", fg = "#cdc991" },
+	{ name = "cow", text = "󰆚", fg = "#cdc991" },
+	{ name = "cp", text = "", fg = "#cdc991" },
+	{ name = "cpp", text = "", fg = "#cdc991" },
+	{ name = "cppm", text = "", fg = "#cdc991" },
+	{ name = "cpy", text = "", fg = "#cdc991" },
+	{ name = "cr", text = "", fg = "#cdc991" },
+	{ name = "crdownload", text = "", fg = "#cdc991" },
+	{ name = "cs", text = "󰌛", fg = "#cdc991" },
+	{ name = "csh", text = "", fg = "#cdc991" },
+	{ name = "cshtml", text = "󱦗", fg = "#cdc991" },
+	{ name = "cson", text = "", fg = "#cdc991" },
+	{ name = "csproj", text = "󰪮", fg = "#cdc991" },
+	{ name = "css", text = "", fg = "#cdc991" },
+	{ name = "csv", text = "", fg = "#cdc991" },
+	{ name = "cts", text = "", fg = "#cdc991" },
+	{ name = "cu", text = "", fg = "#cdc991" },
+	{ name = "cue", text = "󰲹", fg = "#cdc991" },
+	{ name = "cuh", text = "", fg = "#cdc991" },
+	{ name = "cxx", text = "", fg = "#cdc991" },
+	{ name = "cxxm", text = "", fg = "#cdc991" },
+	{ name = "d", text = "", fg = "#cdc991" },
+	{ name = "d.ts", text = "", fg = "#cdc991" },
+	{ name = "dart", text = "", fg = "#cdc991" },
+	{ name = "db", text = "", fg = "#cdc991" },
+	{ name = "dconf", text = "", fg = "#cdc991" },
+	{ name = "desktop", text = "", fg = "#cdc991" },
+	{ name = "diff", text = "", fg = "#cdc991" },
+	{ name = "dll", text = "", fg = "#cdc991" },
+	{ name = "doc", text = "󰈬", fg = "#cdc991" },
+	{ name = "Dockerfile", text = "󰡨", fg = "#cdc991" },
+	{ name = "dockerignore", text = "󰡨", fg = "#cdc991" },
+	{ name = "docx", text = "󰈬", fg = "#cdc991" },
+	{ name = "dot", text = "󱁉", fg = "#cdc991" },
+	{ name = "download", text = "", fg = "#cdc991" },
+	{ name = "drl", text = "", fg = "#cdc991" },
+	{ name = "dropbox", text = "", fg = "#cdc991" },
+	{ name = "dump", text = "", fg = "#cdc991" },
+	{ name = "dwg", text = "󰻫", fg = "#cdc991" },
+	{ name = "dxf", text = "󰻫", fg = "#cdc991" },
+	{ name = "ebook", text = "", fg = "#cdc991" },
+	{ name = "ebuild", text = "", fg = "#cdc991" },
+	{ name = "edn", text = "", fg = "#cdc991" },
+	{ name = "eex", text = "", fg = "#cdc991" },
+	{ name = "ejs", text = "", fg = "#cdc991" },
+	{ name = "el", text = "", fg = "#cdc991" },
+	{ name = "elc", text = "", fg = "#cdc991" },
+	{ name = "elf", text = "", fg = "#cdc991" },
+	{ name = "elm", text = "", fg = "#cdc991" },
+	{ name = "eln", text = "", fg = "#cdc991" },
+	{ name = "env", text = "", fg = "#cdc991" },
+	{ name = "eot", text = "", fg = "#cdc991" },
+	{ name = "epp", text = "", fg = "#cdc991" },
+	{ name = "epub", text = "", fg = "#cdc991" },
+	{ name = "erb", text = "", fg = "#cdc991" },
+	{ name = "erl", text = "", fg = "#cdc991" },
+	{ name = "ex", text = "", fg = "#cdc991" },
+	{ name = "exe", text = "", fg = "#cdc991" },
+	{ name = "exs", text = "", fg = "#cdc991" },
+	{ name = "f#", text = "", fg = "#cdc991" },
+	{ name = "f3d", text = "󰻫", fg = "#cdc991" },
+	{ name = "f90", text = "󱈚", fg = "#cdc991" },
+	{ name = "fbx", text = "󰆧", fg = "#cdc991" },
+	{ name = "fcbak", text = "", fg = "#cdc991" },
+	{ name = "fcmacro", text = "", fg = "#cdc991" },
+	{ name = "fcmat", text = "", fg = "#cdc991" },
+	{ name = "fcparam", text = "", fg = "#cdc991" },
+	{ name = "fcscript", text = "", fg = "#cdc991" },
+	{ name = "fcstd", text = "", fg = "#cdc991" },
+	{ name = "fcstd1", text = "", fg = "#cdc991" },
+	{ name = "fctb", text = "", fg = "#cdc991" },
+	{ name = "fctl", text = "", fg = "#cdc991" },
+	{ name = "fdmdownload", text = "", fg = "#cdc991" },
+	{ name = "feature", text = "", fg = "#cdc991" },
+	{ name = "fish", text = "", fg = "#cdc991" },
+	{ name = "flac", text = "", fg = "#cdc991" },
+	{ name = "flc", text = "", fg = "#cdc991" },
+	{ name = "flf", text = "", fg = "#cdc991" },
+	{ name = "fnl", text = "", fg = "#cdc991" },
+	{ name = "fodg", text = "", fg = "#cdc991" },
+	{ name = "fodp", text = "", fg = "#cdc991" },
+	{ name = "fods", text = "", fg = "#cdc991" },
+	{ name = "fodt", text = "", fg = "#cdc991" },
+	{ name = "frag", text = "", fg = "#cdc991" },
+	{ name = "fs", text = "", fg = "#cdc991" },
+	{ name = "fsi", text = "", fg = "#cdc991" },
+	{ name = "fsscript", text = "", fg = "#cdc991" },
+	{ name = "fsx", text = "", fg = "#cdc991" },
+	{ name = "gcode", text = "󰐫", fg = "#cdc991" },
+	{ name = "gd", text = "", fg = "#cdc991" },
+	{ name = "gemspec", text = "", fg = "#cdc991" },
+	{ name = "geom", text = "", fg = "#cdc991" },
+	{ name = "gif", text = "", fg = "#cdc991" },
+	{ name = "git", text = "", fg = "#cdc991" },
+	{ name = "glb", text = "", fg = "#cdc991" },
+	{ name = "gleam", text = "", fg = "#cdc991" },
+	{ name = "glsl", text = "", fg = "#cdc991" },
+	{ name = "gnumakefile", text = "", fg = "#cdc991" },
+	{ name = "go", text = "", fg = "#cdc991" },
+	{ name = "godot", text = "", fg = "#cdc991" },
+	{ name = "gpr", text = "", fg = "#cdc991" },
+	{ name = "gql", text = "", fg = "#cdc991" },
+	{ name = "gradle", text = "", fg = "#cdc991" },
+	{ name = "graphql", text = "", fg = "#cdc991" },
+	{ name = "gresource", text = "", fg = "#cdc991" },
+	{ name = "gv", text = "󱁉", fg = "#cdc991" },
+	{ name = "gz", text = "", fg = "#cdc991" },
+	{ name = "h", text = "", fg = "#cdc991" },
+	{ name = "haml", text = "", fg = "#cdc991" },
+	{ name = "hbs", text = "", fg = "#cdc991" },
+	{ name = "heex", text = "", fg = "#cdc991" },
+	{ name = "hex", text = "", fg = "#cdc991" },
+	{ name = "hh", text = "", fg = "#cdc991" },
+	{ name = "hpp", text = "", fg = "#cdc991" },
+	{ name = "hrl", text = "", fg = "#cdc991" },
+	{ name = "hs", text = "", fg = "#cdc991" },
+	{ name = "htm", text = "", fg = "#cdc991" },
+	{ name = "html", text = "", fg = "#cdc991" },
+	{ name = "http", text = "", fg = "#cdc991" },
+	{ name = "huff", text = "󰡘", fg = "#cdc991" },
+	{ name = "hurl", text = "", fg = "#cdc991" },
+	{ name = "hx", text = "", fg = "#cdc991" },
+	{ name = "hxx", text = "", fg = "#cdc991" },
+	{ name = "ical", text = "", fg = "#cdc991" },
+	{ name = "icalendar", text = "", fg = "#cdc991" },
+	{ name = "ico", text = "", fg = "#cdc991" },
+	{ name = "ics", text = "", fg = "#cdc991" },
+	{ name = "ifb", text = "", fg = "#cdc991" },
+	{ name = "ifc", text = "󰻫", fg = "#cdc991" },
+	{ name = "ige", text = "󰻫", fg = "#cdc991" },
+	{ name = "iges", text = "󰻫", fg = "#cdc991" },
+	{ name = "igs", text = "󰻫", fg = "#cdc991" },
+	{ name = "image", text = "", fg = "#cdc991" },
+	{ name = "img", text = "", fg = "#cdc991" },
+	{ name = "import", text = "", fg = "#cdc991" },
+	{ name = "info", text = "", fg = "#cdc991" },
+	{ name = "ini", text = "", fg = "#cdc991" },
+	{ name = "ino", text = "", fg = "#cdc991" },
+	{ name = "ipynb", text = "", fg = "#cdc991" },
+	{ name = "iso", text = "", fg = "#cdc991" },
+	{ name = "ixx", text = "", fg = "#cdc991" },
+	{ name = "jar", text = "", fg = "#cdc991" },
+	{ name = "java", text = "", fg = "#cdc991" },
+	{ name = "jl", text = "", fg = "#cdc991" },
+	{ name = "jpeg", text = "", fg = "#cdc991" },
+	{ name = "jpg", text = "", fg = "#cdc991" },
+	{ name = "js", text = "", fg = "#cdc991" },
+	{ name = "json", text = "", fg = "#cdc991" },
+	{ name = "json5", text = "", fg = "#cdc991" },
+	{ name = "jsonc", text = "", fg = "#cdc991" },
+	{ name = "jsx", text = "", fg = "#cdc991" },
+	{ name = "jwmrc", text = "", fg = "#cdc991" },
+	{ name = "jxl", text = "", fg = "#cdc991" },
+	{ name = "kbx", text = "󰯄", fg = "#cdc991" },
+	{ name = "kdb", text = "", fg = "#cdc991" },
+	{ name = "kdbx", text = "", fg = "#cdc991" },
+	{ name = "kdenlive", text = "", fg = "#cdc991" },
+	{ name = "kdenlivetitle", text = "", fg = "#cdc991" },
+	{ name = "kicad_dru", text = "", fg = "#cdc991" },
+	{ name = "kicad_mod", text = "", fg = "#cdc991" },
+	{ name = "kicad_pcb", text = "", fg = "#cdc991" },
+	{ name = "kicad_prl", text = "", fg = "#cdc991" },
+	{ name = "kicad_pro", text = "", fg = "#cdc991" },
+	{ name = "kicad_sch", text = "", fg = "#cdc991" },
+	{ name = "kicad_sym", text = "", fg = "#cdc991" },
+	{ name = "kicad_wks", text = "", fg = "#cdc991" },
+	{ name = "ko", text = "", fg = "#cdc991" },
+	{ name = "kpp", text = "", fg = "#cdc991" },
+	{ name = "kra", text = "", fg = "#cdc991" },
+	{ name = "krz", text = "", fg = "#cdc991" },
+	{ name = "ksh", text = "", fg = "#cdc991" },
+	{ name = "kt", text = "", fg = "#cdc991" },
+	{ name = "kts", text = "", fg = "#cdc991" },
+	{ name = "lck", text = "", fg = "#cdc991" },
+	{ name = "leex", text = "", fg = "#cdc991" },
+	{ name = "less", text = "", fg = "#cdc991" },
+	{ name = "lff", text = "", fg = "#cdc991" },
+	{ name = "lhs", text = "", fg = "#cdc991" },
+	{ name = "lib", text = "", fg = "#cdc991" },
+	{ name = "license", text = "", fg = "#cdc991" },
+	{ name = "liquid", text = "", fg = "#cdc991" },
+	{ name = "lock", text = "", fg = "#cdc991" },
+	{ name = "log", text = "󰌱", fg = "#cdc991" },
+	{ name = "lrc", text = "󰨖", fg = "#cdc991" },
+	{ name = "lua", text = "", fg = "#cdc991" },
+	{ name = "luac", text = "", fg = "#cdc991" },
+	{ name = "luau", text = "", fg = "#cdc991" },
+	{ name = "m", text = "", fg = "#cdc991" },
+	{ name = "m3u", text = "󰲹", fg = "#cdc991" },
+	{ name = "m3u8", text = "󰲹", fg = "#cdc991" },
+	{ name = "m4a", text = "", fg = "#cdc991" },
+	{ name = "m4v", text = "", fg = "#cdc991" },
+	{ name = "magnet", text = "", fg = "#cdc991" },
+	{ name = "makefile", text = "", fg = "#cdc991" },
+	{ name = "markdown", text = "", fg = "#cdc991" },
+	{ name = "material", text = "", fg = "#cdc991" },
+	{ name = "md", text = "", fg = "#cdc991" },
+	{ name = "md5", text = "󰕥", fg = "#cdc991" },
+	{ name = "mdx", text = "", fg = "#cdc991" },
+	{ name = "mint", text = "󰌪", fg = "#cdc991" },
+	{ name = "mjs", text = "", fg = "#cdc991" },
+	{ name = "mk", text = "", fg = "#cdc991" },
+	{ name = "mkv", text = "", fg = "#cdc991" },
+	{ name = "ml", text = "", fg = "#cdc991" },
+	{ name = "mli", text = "", fg = "#cdc991" },
+	{ name = "mm", text = "", fg = "#cdc991" },
+	{ name = "mo", text = "", fg = "#cdc991" },
+	{ name = "mobi", text = "", fg = "#cdc991" },
+	{ name = "mojo", text = "", fg = "#cdc991" },
+	{ name = "mov", text = "", fg = "#cdc991" },
+	{ name = "mp3", text = "", fg = "#cdc991" },
+	{ name = "mp4", text = "", fg = "#cdc991" },
+	{ name = "mpp", text = "", fg = "#cdc991" },
+	{ name = "msf", text = "", fg = "#cdc991" },
+	{ name = "mts", text = "", fg = "#cdc991" },
+	{ name = "mustache", text = "", fg = "#cdc991" },
+	{ name = "nfo", text = "", fg = "#cdc991" },
+	{ name = "nim", text = "", fg = "#cdc991" },
+	{ name = "nix", text = "", fg = "#cdc991" },
+	{ name = "norg", text = "", fg = "#cdc991" },
+	{ name = "nswag", text = "", fg = "#cdc991" },
+	{ name = "nu", text = "", fg = "#cdc991" },
+	{ name = "o", text = "", fg = "#cdc991" },
+	{ name = "obj", text = "󰆧", fg = "#cdc991" },
+	{ name = "odf", text = "", fg = "#cdc991" },
+	{ name = "odg", text = "", fg = "#cdc991" },
+	{ name = "odin", text = "󰟢", fg = "#cdc991" },
+	{ name = "odp", text = "", fg = "#cdc991" },
+	{ name = "ods", text = "", fg = "#cdc991" },
+	{ name = "odt", text = "", fg = "#cdc991" },
+	{ name = "oga", text = "", fg = "#cdc991" },
+	{ name = "ogg", text = "", fg = "#cdc991" },
+	{ name = "ogv", text = "", fg = "#cdc991" },
+	{ name = "ogx", text = "", fg = "#cdc991" },
+	{ name = "opus", text = "", fg = "#cdc991" },
+	{ name = "org", text = "", fg = "#cdc991" },
+	{ name = "otf", text = "", fg = "#cdc991" },
+	{ name = "out", text = "", fg = "#cdc991" },
+	{ name = "part", text = "", fg = "#cdc991" },
+	{ name = "patch", text = "", fg = "#cdc991" },
+	{ name = "pck", text = "", fg = "#cdc991" },
+	{ name = "pcm", text = "", fg = "#cdc991" },
+	{ name = "pdf", text = "", fg = "#cdc991" },
+	{ name = "php", text = "", fg = "#cdc991" },
+	{ name = "pl", text = "", fg = "#cdc991" },
+	{ name = "pls", text = "󰲹", fg = "#cdc991" },
+	{ name = "ply", text = "󰆧", fg = "#cdc991" },
+	{ name = "pm", text = "", fg = "#cdc991" },
+	{ name = "png", text = "", fg = "#cdc991" },
+	{ name = "po", text = "", fg = "#cdc991" },
+	{ name = "pot", text = "", fg = "#cdc991" },
+	{ name = "pp", text = "", fg = "#cdc991" },
+	{ name = "ppt", text = "󰈧", fg = "#cdc991" },
+	{ name = "pptx", text = "󰈧", fg = "#cdc991" },
+	{ name = "prisma", text = "", fg = "#cdc991" },
+	{ name = "pro", text = "", fg = "#cdc991" },
+	{ name = "ps1", text = "󰨊", fg = "#cdc991" },
+	{ name = "psb", text = "", fg = "#cdc991" },
+	{ name = "psd", text = "", fg = "#cdc991" },
+	{ name = "psd1", text = "󰨊", fg = "#cdc991" },
+	{ name = "psm1", text = "󰨊", fg = "#cdc991" },
+	{ name = "pub", text = "󰷖", fg = "#cdc991" },
+	{ name = "pxd", text = "", fg = "#cdc991" },
+	{ name = "pxi", text = "", fg = "#cdc991" },
+	{ name = "py", text = "", fg = "#cdc991" },
+	{ name = "pyc", text = "", fg = "#cdc991" },
+	{ name = "pyd", text = "", fg = "#cdc991" },
+	{ name = "pyi", text = "", fg = "#cdc991" },
+	{ name = "pyo", text = "", fg = "#cdc991" },
+	{ name = "pyw", text = "", fg = "#cdc991" },
+	{ name = "pyx", text = "", fg = "#cdc991" },
+	{ name = "qm", text = "", fg = "#cdc991" },
+	{ name = "qml", text = "", fg = "#cdc991" },
+	{ name = "qrc", text = "", fg = "#cdc991" },
+	{ name = "qss", text = "", fg = "#cdc991" },
+	{ name = "query", text = "", fg = "#cdc991" },
+	{ name = "R", text = "󰟔", fg = "#cdc991" },
+	{ name = "r", text = "󰟔", fg = "#cdc991" },
+	{ name = "rake", text = "", fg = "#cdc991" },
+	{ name = "rar", text = "", fg = "#cdc991" },
+	{ name = "rasi", text = "", fg = "#cdc991" },
+	{ name = "razor", text = "󱦘", fg = "#cdc991" },
+	{ name = "rb", text = "", fg = "#cdc991" },
+	{ name = "res", text = "", fg = "#cdc991" },
+	{ name = "resi", text = "", fg = "#cdc991" },
+	{ name = "rlib", text = "", fg = "#cdc991" },
+	{ name = "rmd", text = "", fg = "#cdc991" },
+	{ name = "rproj", text = "󰗆", fg = "#cdc991" },
+	{ name = "rs", text = "", fg = "#cdc991" },
+	{ name = "rss", text = "", fg = "#cdc991" },
+	{ name = "s", text = "", fg = "#cdc991" },
+	{ name = "sass", text = "", fg = "#cdc991" },
+	{ name = "sbt", text = "", fg = "#cdc991" },
+	{ name = "sc", text = "", fg = "#cdc991" },
+	{ name = "scad", text = "", fg = "#cdc991" },
+	{ name = "scala", text = "", fg = "#cdc991" },
+	{ name = "scm", text = "󰘧", fg = "#cdc991" },
+	{ name = "scss", text = "", fg = "#cdc991" },
+	{ name = "sh", text = "", fg = "#cdc991" },
+	{ name = "sha1", text = "󰕥", fg = "#cdc991" },
+	{ name = "sha224", text = "󰕥", fg = "#cdc991" },
+	{ name = "sha256", text = "󰕥", fg = "#cdc991" },
+	{ name = "sha384", text = "󰕥", fg = "#cdc991" },
+	{ name = "sha512", text = "󰕥", fg = "#cdc991" },
+	{ name = "sig", text = "󰘧", fg = "#cdc991" },
+	{ name = "signature", text = "󰘧", fg = "#cdc991" },
+	{ name = "skp", text = "󰻫", fg = "#cdc991" },
+	{ name = "sldasm", text = "󰻫", fg = "#cdc991" },
+	{ name = "sldprt", text = "󰻫", fg = "#cdc991" },
+	{ name = "slim", text = "", fg = "#cdc991" },
+	{ name = "sln", text = "", fg = "#cdc991" },
+	{ name = "slnx", text = "", fg = "#cdc991" },
+	{ name = "slvs", text = "󰻫", fg = "#cdc991" },
+	{ name = "sml", text = "󰘧", fg = "#cdc991" },
+	{ name = "so", text = "", fg = "#cdc991" },
+	{ name = "sol", text = "", fg = "#cdc991" },
+	{ name = "spec.js", text = "", fg = "#cdc991" },
+	{ name = "spec.jsx", text = "", fg = "#cdc991" },
+	{ name = "spec.ts", text = "", fg = "#cdc991" },
+	{ name = "spec.tsx", text = "", fg = "#cdc991" },
+	{ name = "spx", text = "", fg = "#cdc991" },
+	{ name = "sql", text = "", fg = "#cdc991" },
+	{ name = "sqlite", text = "", fg = "#cdc991" },
+	{ name = "sqlite3", text = "", fg = "#cdc991" },
+	{ name = "srt", text = "󰨖", fg = "#cdc991" },
+	{ name = "ssa", text = "󰨖", fg = "#cdc991" },
+	{ name = "ste", text = "󰻫", fg = "#cdc991" },
+	{ name = "step", text = "󰻫", fg = "#cdc991" },
+	{ name = "stl", text = "󰆧", fg = "#cdc991" },
+	{ name = "stories.js", text = "", fg = "#cdc991" },
+	{ name = "stories.jsx", text = "", fg = "#cdc991" },
+	{ name = "stories.mjs", text = "", fg = "#cdc991" },
+	{ name = "stories.svelte", text = "", fg = "#cdc991" },
+	{ name = "stories.ts", text = "", fg = "#cdc991" },
+	{ name = "stories.tsx", text = "", fg = "#cdc991" },
+	{ name = "stories.vue", text = "", fg = "#cdc991" },
+	{ name = "stp", text = "󰻫", fg = "#cdc991" },
+	{ name = "strings", text = "", fg = "#cdc991" },
+	{ name = "styl", text = "", fg = "#cdc991" },
+	{ name = "sub", text = "󰨖", fg = "#cdc991" },
+	{ name = "sublime", text = "", fg = "#cdc991" },
+	{ name = "suo", text = "", fg = "#cdc991" },
+	{ name = "sv", text = "󰍛", fg = "#cdc991" },
+	{ name = "svelte", text = "", fg = "#cdc991" },
+	{ name = "svg", text = "󰜡", fg = "#cdc991" },
+	{ name = "svgz", text = "󰜡", fg = "#cdc991" },
+	{ name = "svh", text = "󰍛", fg = "#cdc991" },
+	{ name = "swift", text = "", fg = "#cdc991" },
+	{ name = "t", text = "", fg = "#cdc991" },
+	{ name = "tbc", text = "󰛓", fg = "#cdc991" },
+	{ name = "tcl", text = "󰛓", fg = "#cdc991" },
+	{ name = "templ", text = "", fg = "#cdc991" },
+	{ name = "terminal", text = "", fg = "#cdc991" },
+	{ name = "test.js", text = "", fg = "#cdc991" },
+	{ name = "test.jsx", text = "", fg = "#cdc991" },
+	{ name = "test.ts", text = "", fg = "#cdc991" },
+	{ name = "test.tsx", text = "", fg = "#cdc991" },
+	{ name = "tex", text = "", fg = "#cdc991" },
+	{ name = "tf", text = "", fg = "#cdc991" },
+	{ name = "tfvars", text = "", fg = "#cdc991" },
+	{ name = "tgz", text = "", fg = "#cdc991" },
+	{ name = "tmpl", text = "", fg = "#cdc991" },
+	{ name = "tmux", text = "", fg = "#cdc991" },
+	{ name = "toml", text = "", fg = "#cdc991" },
+	{ name = "torrent", text = "", fg = "#cdc991" },
+	{ name = "tres", text = "", fg = "#cdc991" },
+	{ name = "ts", text = "", fg = "#cdc991" },
+	{ name = "tscn", text = "", fg = "#cdc991" },
+	{ name = "tsconfig", text = "", fg = "#cdc991" },
+	{ name = "tsx", text = "", fg = "#cdc991" },
+	{ name = "ttf", text = "", fg = "#cdc991" },
+	{ name = "twig", text = "", fg = "#cdc991" },
+	{ name = "txt", text = "󰈙", fg = "#cdc991" },
+	{ name = "txz", text = "", fg = "#cdc991" },
+	{ name = "typ", text = "", fg = "#cdc991" },
+	{ name = "typoscript", text = "", fg = "#cdc991" },
+	{ name = "ui", text = "", fg = "#cdc991" },
+	{ name = "v", text = "󰍛", fg = "#cdc991" },
+	{ name = "vala", text = "", fg = "#cdc991" },
+	{ name = "vert", text = "", fg = "#cdc991" },
+	{ name = "vh", text = "󰍛", fg = "#cdc991" },
+	{ name = "vhd", text = "󰍛", fg = "#cdc991" },
+	{ name = "vhdl", text = "󰍛", fg = "#cdc991" },
+	{ name = "vi", text = "", fg = "#cdc991" },
+	{ name = "vim", text = "", fg = "#cdc991" },
+	{ name = "vsh", text = "", fg = "#cdc991" },
+	{ name = "vsix", text = "", fg = "#cdc991" },
+	{ name = "vue", text = "", fg = "#cdc991" },
+	{ name = "wasm", text = "", fg = "#cdc991" },
+	{ name = "wav", text = "", fg = "#cdc991" },
+	{ name = "webm", text = "", fg = "#cdc991" },
+	{ name = "webmanifest", text = "", fg = "#cdc991" },
+	{ name = "webp", text = "", fg = "#cdc991" },
+	{ name = "webpack", text = "󰜫", fg = "#cdc991" },
+	{ name = "wma", text = "", fg = "#cdc991" },
+	{ name = "wmv", text = "", fg = "#cdc991" },
+	{ name = "woff", text = "", fg = "#cdc991" },
+	{ name = "woff2", text = "", fg = "#cdc991" },
+	{ name = "wrl", text = "󰆧", fg = "#cdc991" },
+	{ name = "wrz", text = "󰆧", fg = "#cdc991" },
+	{ name = "wv", text = "", fg = "#cdc991" },
+	{ name = "wvc", text = "", fg = "#cdc991" },
+	{ name = "x", text = "", fg = "#cdc991" },
+	{ name = "xaml", text = "󰙳", fg = "#cdc991" },
+	{ name = "xcf", text = "", fg = "#cdc991" },
+	{ name = "xcplayground", text = "", fg = "#cdc991" },
+	{ name = "xcstrings", text = "", fg = "#cdc991" },
+	{ name = "xls", text = "󰈛", fg = "#cdc991" },
+	{ name = "xlsx", text = "󰈛", fg = "#cdc991" },
+	{ name = "xm", text = "", fg = "#cdc991" },
+	{ name = "xml", text = "󰗀", fg = "#cdc991" },
+	{ name = "xpi", text = "", fg = "#cdc991" },
+	{ name = "xslt", text = "󰗀", fg = "#cdc991" },
+	{ name = "xul", text = "", fg = "#cdc991" },
+	{ name = "xz", text = "", fg = "#cdc991" },
+	{ name = "yaml", text = "", fg = "#cdc991" },
+	{ name = "yml", text = "", fg = "#cdc991" },
+	{ name = "zig", text = "", fg = "#cdc991" },
+	{ name = "zip", text = "", fg = "#cdc991" },
+	{ name = "zsh", text = "", fg = "#cdc991" },
+	{ name = "zst", text = "", fg = "#cdc991" },
+	{ name = "🔥", text = "", fg = "#cdc991" },
+]
+conds = [
+	# Special files
+	{ if = "orphan", text = "", fg = "#cdc991" },
+	{ if = "link", text = "", fg = "#cdc991" },
+	{ if = "block", text = "", fg = "#cdc991" },
+	{ if = "char", text = "", fg = "#cdc991" },
+	{ if = "fifo", text = "", fg = "#cdc991" },
+	{ if = "sock", text = "", fg = "#cdc991" },
+	{ if = "sticky", text = "", fg = "#cdc991" },
+	{ if = "dummy", text = "", fg = "#cdc991" },
+
+	# Fallback
+	{ if = "dir", text = "", fg = "#cdc991" },
+	{ if = "exec", text = "", fg = "#cdc991" },
+	{ if = "!dir", text = "", fg = "#cdc991" },
+]
+
+# : }}}

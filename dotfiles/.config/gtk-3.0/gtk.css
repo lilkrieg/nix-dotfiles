@@ -1,0 +1,6 @@
+@import url("fallback.css");
+@import url("matugen.css");
+
+* {
+  border-radius: 0;
+}

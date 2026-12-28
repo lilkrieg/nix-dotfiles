@@ -1,0 +1,15 @@
+@define-color primary #cdc991;
+@define-color on_primary #333208;
+@define-color secondary #cbc7ad;
+@define-color on_secondary #32311e;
+@define-color tertiary #cdebc4;
+@define-color on_tertiary #1d361b;
+@define-color error #ffb4ab;
+@define-color on_error #690005;
+@define-color surface #141310;
+@define-color on_surface #e6e2db;
+@define-color surface_container #20201c;
+@define-color surface_container_high #2b2a26;
+@define-color on_surface_variant #cac7b8;
+@define-color outline #949183;
+@define-color outline_variant #49473c;

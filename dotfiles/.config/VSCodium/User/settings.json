@@ -1,0 +1,27 @@
+{
+    "workbench.browser.showInTitleBar": false,
+    "workbench.colorTheme": "Mayukai Alucard",
+    "workbench.productIconTheme": "fluent-icons",
+    "workbench.iconTheme": "material-icon-theme",
+    "editor.fontSize": 12,
+    "editor.mouseWheelZoom": true,
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.cursorBlinking": "expand",
+    "explorer.confirmDelete": false,
+    "workbench.editorAssociations": {
+        "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
+        "*.qrc": "qt-core.qrcEditor"
+    },
+    "qt-core.additionalQtPaths": [
+        {
+            "name": "Qt-6.12.0-linux-g++-x86_64_from_PATH",
+            "path": "/run/current-system/sw/bin/qtpaths"
+        }
+    ],
+    "workbench.statusBar.visible": false,
+    "workbench.secondarySideBar.showLabels": false,
+    "window.customTitleBarVisibility": "never",
+    "window.titleBarStyle": "native",
+    "window.menuBarVisibility": "hidden",
+    "workbench.activityBar.compact": true
+}

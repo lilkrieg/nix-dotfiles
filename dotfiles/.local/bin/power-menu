@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Menú Rofi de energía/sesión para Sway (con salida compatible con Hyprland).
+set -euo pipefail
+
+choice="$(printf '%s\n' lock logout suspend reboot shutdown | rofi -dmenu -p power)" || exit 0
+[ -n "$choice" ] || exit 0
+
+case "$choice" in
+  lock)
+    swaylock -f
+    ;;
+  logout)
+    if [ -n "${SWAYSOCK:-}" ] && command -v swaymsg >/dev/null 2>&1; then
+      swaymsg exit
+    elif [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && command -v hyprctl >/dev/null 2>&1; then
+      hyprctl dispatch exit
+    else
+      echo "no se detectó una sesión Sway/Hyprland activa" >&2
+      exit 1
+    fi
+    ;;
+  suspend)
+    systemctl suspend
+    ;;
+  reboot)
+    systemctl reboot
+    ;;
+  shutdown)
+    systemctl poweroff
+    ;;
+esac

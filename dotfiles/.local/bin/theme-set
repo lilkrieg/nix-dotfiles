@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Cambia el wallpaper y/o la paleta del rice usando Matugen.
+set -euo pipefail
+
+export PATH="$HOME/.local/bin:$PATH"
+
+config="$HOME/.config/matugen/config.toml"
+presets="$HOME/.config/matugen/presets.tsv"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/theme/wallpaper"
+
+usage() {
+  cat <<'EOF'
+uso: theme-set image <ruta>     cambia el wallpaper y regenera la paleta
+     theme-set color <#rrggbb>  cambia solo la paleta
+     theme-set preset <nombre>  cambia la paleta desde un preset
+EOF
+}
+
+notify() {
+  if command -v notify-send >/dev/null 2>&1; then
+    notify-send "$@" >/dev/null 2>&1 || true
+  fi
+}
+
+require_matugen() {
+  if ! command -v matugen >/dev/null 2>&1; then
+    echo "falta matugen en PATH" >&2
+    exit 1
+  fi
+  if [ ! -f "$config" ]; then
+    echo "falta $config; vuelve a ejecutar install.sh" >&2
+    exit 1
+  fi
+}
+
+apply_wallpaper() {
+  local img="$1"
+  mkdir -p "$(dirname "$state")"
+  printf '%s\n' "$img" > "$state"
+  if command -v swaybg >/dev/null 2>&1; then
+    pkill -x 'swaybg|\.swaybg-wrapped' >/dev/null 2>&1 || true
+    nohup swaybg -i "$img" -m fill >/dev/null 2>&1 &
+    disown || true
+  fi
+}
+
+generate_image() {
+  local img="$1"
+  if [ ! -f "$img" ]; then
+    echo "no existe: $img" >&2
+    exit 1
+  fi
+  img="$(readlink -f "$img")"
+  require_matugen
+  matugen image "$img" --type scheme-content --mode dark -c "$config"
+  apply_wallpaper "$img"
+  theme-reload
+  notify "Theme" "Imagen: $(basename "$img")"
+}
+
+generate_color() {
+  local hex="$1"
+  case "$hex" in
+    \#*) ;;
+    *) hex="#$hex" ;;
+  esac
+  if ! printf '%s' "$hex" | grep -Eq '^#[0-9a-fA-F]{6}$'; then
+    echo "color inválido: $hex (esperado #rrggbb)" >&2
+    exit 1
+  fi
+  require_matugen
+  matugen color hex "$hex" --type scheme-content --mode dark -c "$config"
+  theme-reload
+  notify "Theme" "Color: $hex"
+}
+
+case "${1:-}" in
+  image | wallpaper)
+    shift
+    [ "$#" -eq 1 ] || { usage; exit 1; }
+    generate_image "$1"
+    ;;
+  color)
+    shift
+    [ "$#" -eq 1 ] || { usage; exit 1; }
+    generate_color "$1"
+    ;;
+  preset)
+    shift
+    [ "$#" -eq 1 ] || { usage; exit 1; }
+    if [ ! -r "$presets" ]; then
+      echo "falta $presets; vuelve a ejecutar install.sh" >&2
+      exit 1
+    fi
+    hex="$(awk -F'|' -v name="$1" '$1 == name { print $2; exit }' "$presets")"
+    if [ -z "$hex" ]; then
+      echo "preset no encontrado: $1" >&2
+      echo "disponibles:" >&2
+      awk -F'|' '{ print "  " $1 " (" $2 ")" }' "$presets" >&2
+      exit 1
+    fi
+    generate_color "$hex"
+    ;;
+  *)
+    usage
+    exit 1
+    ;;
+esac

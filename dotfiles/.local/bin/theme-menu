@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Menú Rofi para elegir un preset de color o un wallpaper de ~/Pictures/Wallpapers.
+set -euo pipefail
+
+export PATH="$HOME/.local/bin:$PATH"
+
+presets="$HOME/.config/matugen/presets.tsv"
+
+if ! command -v rofi >/dev/null 2>&1; then
+  echo "falta rofi en PATH" >&2
+  exit 1
+fi
+
+options="$(
+  {
+    if [ -r "$presets" ]; then
+      while IFS='|' read -r name _; do
+        if [ -n "$name" ]; then
+          printf 'preset: %s\n' "$name"
+        fi
+      done < "$presets"
+    fi
+
+    wallpapers="$HOME/Pictures/Wallpapers"
+    if [ -d "$wallpapers" ]; then
+      find "$wallpapers" -maxdepth 1 -type f \
+        \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) \
+        -print0 | sort -z | while IFS= read -r -d '' file; do
+          printf 'image: %s\n' "$file"
+        done
+    fi
+  } | sort
+)"
+
+if [ -z "$options" ]; then
+  echo "no hay presets ni wallpapers" >&2
+  exit 1
+fi
+
+selection="$(printf '%s\n' "$options" | rofi -dmenu -i -p theme)" || exit 0
+[ -n "$selection" ] || exit 0
+
+case "$selection" in
+  "preset: "*) theme-set preset "${selection#preset: }" ;;
+  "image: "*) theme-set image "${selection#image: }" ;;
+esac

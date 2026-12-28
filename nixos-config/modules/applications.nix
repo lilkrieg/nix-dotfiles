@@ -1,0 +1,103 @@
+{ pkgs, ... }:
+
+{
+  environment.systemPackages = with pkgs; [
+    vim
+    android-tools
+    heimdall
+    usbutils
+    git
+    lavat
+    cava
+    openpomodoro-cli
+    openrgb-with-all-plugins
+    wget
+    curl
+    unzip
+    ani-cli
+    unrar
+    p7zip
+    papirus-folders
+    pavucontrol
+    qpwgraph
+    pipewire.jack
+    prismlauncher
+    fetch
+    opencode
+    zip
+    jdk25
+    yambar
+    reaper
+    neovim
+    bat
+    kitty
+    swaylock
+    swaybg
+    librewolf
+    spotify
+    tauon
+    eza
+    steam
+    vesktop
+    zsh
+    zsh-fast-syntax-highlighting
+    starship
+    nsxiv
+    kdePackages.qtwayland
+    kdePackages.qt6ct
+    kdePackages.kitemmodels
+    kdePackages.qtstyleplugin-kvantum
+    kdePackages.kdenlive
+    libsForQt5.qt5ct
+    papirus-icon-theme
+    telegram-desktop
+    localsend
+    vscodium
+    rofi
+    obs-studio
+    gimp
+    waybar
+    grim
+    dunst
+    libreoffice
+    fastfetch
+    wlogout
+    quickshell
+    matugen
+    swayidle
+    slurp
+    wl-clipboard
+    cliphist
+    wl-screenrec
+    brightnessctl
+    libnotify
+    playerctl
+    wlsunset
+    python3
+    jq
+    imv
+    yazi
+    networkmanagerapplet
+    kdePackages.polkit-kde-agent-1
+    gammastep
+    swappy
+    zsh-completions
+    vimPlugins.dashboard-nvim
+    vimPlugins.lackluster-nvim
+
+    # Utilidades y componentes visuales que antes aportaba Home Manager o
+    # requiere el modo standalone de los dotfiles (sin Home Manager).
+    btop
+    cowsay
+    fortune
+    fd
+    fzf
+    procps
+    findutils
+    adw-gtk3
+    kdePackages.breeze
+    kdePackages.dolphin
+  ];
+
+  programs.firefox.enable = true;
+}

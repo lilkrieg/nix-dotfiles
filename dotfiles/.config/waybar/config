@@ -1,0 +1,109 @@
+{
+    "layer": "top",
+    "output": ["eDP-1", "DP-1"],
+    "position": "bottom",
+    "height": 26,
+    "spacing": 0,
+
+    "margin-top": 0,
+    "margin-bottom": 4,
+    "margin-left": 405,
+    "margin-right": 405,
+    
+    "modules-left": [
+        "custom/logo",
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "custom/language",
+        "tray",
+        "battery",
+        "custom/browser",
+        "network",
+        "custom/power"
+    ],
+    
+    "custom/logo": {
+        "format": "", 
+        "tooltip": false,
+        "on-click": "rofi -show drun"
+    },
+
+    "custom/browser": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "pavucontrol"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "all-outputs": true,
+        "show-special": false,
+        "tooltip": false
+    },
+
+    "hyprland/window": {
+        "format": "[ {title} ]",
+        "max-length": 30,
+        "separate-outputs": true
+    },
+
+    "clock": {
+        "format": "{:L%A %H:%M}",
+        "interval": 1,
+        "tooltip": false
+    },
+
+    "custom/language": {
+        "exec": "hyprctl -j devices | jq -r '([.keyboards[] | select(.main == true)] | first // .keyboards[0]) | .active_keymap // .layout'",
+        "interval": 1,
+        "return-type": "string",
+        "format": "{}",
+        "on-click": "hyprctl switchxkblayout all next",
+        "tooltip": false
+    },
+    
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% 󰂄",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo} ({capacity}%)"
+    },
+
+    "custom/voice": {
+    	"format": "",
+    	"tooltip": false,
+    	"on-click": "pavucontrol"
+	},
+
+    "network": {
+        "format-wifi": "",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤮",
+        "on-click": "nm-connection-editor",
+        "tooltip": false
+    },
+
+    "tray": {
+    	"icon-size": 18,
+    	"spacing": 4,
+        "ignore-list": ["nm-applet"]
+    },
+
+    "custom/power": {
+        "format": "",
+        "on-click": "wlogout -b 3 -c 8 -r 8 -m 32 -s",
+        "tooltip": false
+    }
+}

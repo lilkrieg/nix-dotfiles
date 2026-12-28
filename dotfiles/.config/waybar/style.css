@@ -1,0 +1,196 @@
+@import url("matugen.css");
+
+* {
+    font-family: "Libertinus Mono", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12px;
+    border: none;
+    border-radius: 0px;
+    min-height: 0;
+}
+
+window#waybar,
+window#waybar.empty,
+window#waybar.solo,
+#custom-window {
+    background: @surface;
+    background-color: @surface;
+    color: @primary;
+    border-radius: 0px;
+    border: 0px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#custom-logo,
+#custom-browser {
+    color: @primary;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 14px;
+}
+
+#custom-browser {
+    padding-left: 6px;
+}
+
+#window {
+    color: @primary;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+#tags button {
+    padding: 0 8px;
+    margin: 0;
+		border-radius: 0px;
+    min-width: 0;
+    box-shadow: none;
+    color: @on_surface_variant;
+    background-color: transparent;
+    border-bottom: 2px solid transparent;
+    font-size: 13px;
+    opacity: 1;
+    transition: all 0.15s ease-in-out;
+}
+
+#tags button.occupied {
+    color: @on_surface;
+    border-bottom: 2px solid transparent;
+}
+
+#tags button.focused,
+#tags button.selected,
+#tags button.active,
+#tags button:checked {
+    color: @primary;
+    border-bottom: 2px solid @primary;
+}
+
+#tags button:hover {
+    background-color: alpha(@primary, 0.10);
+    color: @primary;
+}
+
+#workspaces,
+#workspaces button,
+#workspaces button label {
+    min-width: 0;
+    min-height: 0;
+    padding: 0 3px;
+    margin: 0 1px;
+    box-shadow: none;
+}
+
+#workspaces button {
+    color: @on_surface_variant;
+    background-color: transparent;
+    border-bottom: 2px solid transparent;
+    padding: 0 8px;
+    margin: 0;
+    font-size: 10px;
+}
+
+#workspaces button label {
+    padding: 0;
+    margin: 0;
+}
+
+#workspaces button.visible {
+    color: @on_surface;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    color: @on_surface;
+    border-bottom: 2px solid @primary;
+}
+
+#workspaces button:hover {
+    background-color: @surface_container_high;
+    color: @on_surface;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: @surface;
+    background-color: @surface;
+    border-radius: 0px;
+}
+
+.modules-left > widget,
+.modules-center > widget,
+.modules-right > widget {
+    background-color: transparent;
+    margin: 0 3px;
+    padding: 0 4px;
+}
+
+.modules-left > widget:first-child,
+.modules-center > widget:first-child,
+.modules-right > widget:first-child {
+    margin-left: 0;
+}
+
+.modules-left > widget:last-child,
+.modules-center > widget:last-child,
+.modules-right > widget:last-child {
+    margin-right: 0;
+}
+
+#custom-mangolayout {
+    color: @on_surface_variant;
+    padding-left: 8px;
+}
+
+#battery {
+    color: @on_surface;
+    padding: 0 4px;
+}
+
+#clock {
+    color: @on_surface;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+#network {
+    padding: 0 7px;
+    font-size: 14px;
+    color: @primary;
+}
+
+#custom-language {
+    color: @on_surface;
+    padding-left: 2px;
+    padding-right: 6px;
+    font-size: 14px;
+}
+
+#tray {
+    background: transparent;
+    color: @on_surface;
+    margin: 0 1px;
+    padding: 0;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+#custom-power {
+    color: @primary;
+    padding-left: 7px;
+    padding-right: 14px;
+    font-size: 14px;
+}
+
+#custom-voice {
+    color: @primary;
+    padding-right: 2px;
+    font-size: 14px;
+}

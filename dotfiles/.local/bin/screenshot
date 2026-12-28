@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Capturas de pantalla para Wayland (Sway/Hyprland) con grim, slurp y wl-clipboard.
+set -euo pipefail
+
+mode="${1:-full}"
+dir="$HOME/Pictures/Screenshots"
+mkdir -p "$dir"
+stamp="$(date +%F-%H%M%S)"
+
+notify() {
+  if command -v notify-send >/dev/null 2>&1; then
+    notify-send "$@" >/dev/null 2>&1 || true
+  fi
+}
+
+case "$mode" in
+  full)
+    file="$dir/full-$stamp.png"
+    grim "$file"
+    wl-copy < "$file"
+    notify "Screenshot" "Guardado en $file"
+    ;;
+  region)
+    area="$(slurp)" || exit 0
+    file="$dir/region-$stamp.png"
+    grim -g "$area" "$file"
+    wl-copy < "$file"
+    notify "Screenshot" "Guardado en $file"
+    ;;
+  clipboard)
+    area="$(slurp)" || exit 0
+    grim -g "$area" - | wl-copy
+    notify "Screenshot" "Región copiada al portapapeles"
+    ;;
+  *)
+    echo "uso: screenshot [full|region|clipboard]" >&2
+    exit 1
+    ;;
+esac
